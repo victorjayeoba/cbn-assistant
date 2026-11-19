@@ -1,0 +1,70 @@
+# cbn-assistant
+
+Ask questions about Nigerian CBN regulations. Every answer carries citations, or
+refuses.
+
+Built on the standard stack. Measured by
+[rag-bench](../rag-bench) — the retrieval harness next door.
+
+**[ARCHITECTURE.md](ARCHITECTURE.md)** — the retrieval flow, why there are two
+retrievers, and why the refusal signal cannot come from the ensemble.
+
+## Stack
+
+| layer | tool |
+|---|---|
+| loaders | `PyPDFLoader` (keeps `source` + `page` for citations) |
+| splitter | `RecursiveCharacterTextSplitter` |
+| embeddings | OpenAI `text-embedding-3-small` |
+| vector store | Chroma, persisted locally |
+| retrieval | `EnsembleRetriever` — BM25 + vector |
+| generation | `gpt-4o-mini`, temperature 0 |
+| retrieval eval | rag-bench — free, deterministic, sweeps configs |
+| response eval | Ragas — faithfulness, answer relevancy *(not wired yet)* |
+
+## Run
+
+```bash
+export OPENAI_API_KEY=...        # Windows: $env:OPENAI_API_KEY="..."
+pip install -r requirements.txt
+python ingest.py --pdfs ../rag-bench/raw-pdfs
+python ask.py "what are the tiered KYC requirements for a PSB account?"
+python ask.py                    # interactive
+```
+
+## Two decisions, both taken from measurements
+
+**Hybrid retrieval for ranking.** Neither BM25 nor vector search won on both
+keyword and paraphrase queries in the rag-bench ablation, so the app uses both.
+
+**The refusal signal does NOT come from the ensemble.** `EnsembleRetriever`
+fuses by reciprocal rank, which throws away score magnitude. rag-bench measured
+every RRF config scoring ~0.032 on answerable *and* unanswerable queries alike —
+it cannot tell "found it" from "found nothing". So confidence comes from a
+separate vector-similarity call, and the ensemble is used only for ordering.
+
+Rank fusion is good at ranking and useless at confidence. That is not in any
+tutorial; it came out of the benchmark.
+
+## Why this domain is strict
+
+The corpus spans 2009–2023 and some documents supersede others, so the prompt
+is told to surface disagreement rather than pick a winner.
+
+Extraction matters more than usual here. On these PDFs, pypdf and pymupdf
+produce orphaned table cells like `N500,000 – Tier 1`, while pdfplumber keeps
+the governing clause: *"A minimum penalty on the OFI as follows … N500,000 –
+Tier 1 Unit MFBs"*. Those are **penalties**, not transaction limits. A system
+retrieving the orphaned fragment will present one as the other, fluently, with
+a citation attached. Hence rule 5 in the system prompt.
+
+## Not built yet
+
+Reranking · Ragas · observability · agents. In that order.
+
+## Dependency notes
+
+- `langchain-community` prints a sunset warning on import. `PyPDFLoader` and
+  `BM25Retriever` still live there; both will need moving to standalone
+  packages eventually.
+- `EnsembleRetriever` moved to `langchain_classic.retrievers` in LangChain 1.x.
