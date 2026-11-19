@@ -6,6 +6,8 @@ refuses.
 Built on the standard stack. Measured by
 [rag-bench](../rag-bench) — the retrieval harness next door.
 
+**[OVERVIEW.md](OVERVIEW.md)** — start here. Both repos, the full pipeline, and
+what catches which failure.
 **[ARCHITECTURE.md](ARCHITECTURE.md)** — the retrieval flow, why there are two
 retrievers, and why the refusal signal cannot come from the ensemble.
 **[EMBEDDING.md](EMBEDDING.md)** — what a vector is, the two places embedding
