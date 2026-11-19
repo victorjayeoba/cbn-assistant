@@ -8,6 +8,8 @@ Built on the standard stack. Measured by
 
 **[ARCHITECTURE.md](ARCHITECTURE.md)** — the retrieval flow, why there are two
 retrievers, and why the refusal signal cannot come from the ensemble.
+**[EMBEDDING.md](EMBEDDING.md)** — what a vector is, the two places embedding
+happens, and why two different tier rules score 0.80 similar.
 
 ## Stack
 
