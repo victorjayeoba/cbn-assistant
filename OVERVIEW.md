@@ -12,7 +12,7 @@ bottom-up — because each layer caps the one above.
 
 | | what it is | has an LLM? | lines |
 |---|---|---|---|
-| **[rag-bench](../rag-bench)** | the **instrument** — measures retrieval | no | 653 |
+| **[rag-bench](https://github.com/victorjayeoba/rag-bench)** | the **instrument** — measures retrieval | no | 653 |
 | **cbn-assistant** | the **product** — answers questions | yes | 159 |
 
 The instrument is four times the size of the product. That ratio is not an
@@ -166,5 +166,5 @@ yet.
   cannot come from the ensemble
 - **[EMBEDDING](EMBEDDING.md)** — the two places embedding happens; the Tier blur
 - **[CHUNKING](CHUNKING.md)** — loading, the separator cascade, the page-break trap
-- **[rag-bench/LAYERS](../rag-bench/LAYERS.md)** — the harness, layer by layer,
+- **[rag-bench/LAYERS](https://github.com/victorjayeoba/rag-bench/blob/main/LAYERS.md)** — the harness, layer by layer,
   with a break-it exercise for each

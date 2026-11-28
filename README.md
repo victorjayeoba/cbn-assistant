@@ -4,7 +4,7 @@ Ask questions about Nigerian CBN regulations. Every answer carries citations, or
 refuses.
 
 Built on the standard stack. Measured by
-[rag-bench](../rag-bench) — the retrieval harness next door.
+[rag-bench](https://github.com/victorjayeoba/rag-bench) — the retrieval harness next door.
 
 **[OVERVIEW.md](OVERVIEW.md)** — start here. Both repos, the full pipeline, and
 what catches which failure.
@@ -29,6 +29,10 @@ can never cross a page break here.
 | response eval | Ragas — faithfulness, answer relevancy *(not wired yet)* |
 
 ## Run
+
+The PDFs are not committed. Clone [rag-bench](https://github.com/victorjayeoba/rag-bench)
+next to this repo and download the 8 public CBN PDFs listed in its
+`raw-pdfs/SOURCES.txt` into `rag-bench/raw-pdfs/`.
 
 ```bash
 export OPENAI_API_KEY=...        # Windows: $env:OPENAI_API_KEY="..."
