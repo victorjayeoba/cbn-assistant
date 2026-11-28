@@ -13,14 +13,14 @@ This is the part people get confused about.
 
 ```mermaid
 flowchart TB
-    subgraph INGEST ["INGEST TIME &mdash; once, per corpus change"]
+    subgraph INGEST ["INGEST TIME — once, per corpus change"]
         direction TB
         P["8 PDFs"] --> C["~1,300 chunks"]
         C --> EA["embed ALL chunks<br/><i>1,300 API calls' worth of text</i>"]
         EA --> DB[("Chroma<br/><i>1,300 vectors on disk<br/>1536 numbers each</i>")]
     end
 
-    subgraph QUERY ["QUERY TIME &mdash; once per question asked"]
+    subgraph QUERY ["QUERY TIME — once per question asked"]
         direction TB
         Q["one question"] --> EQ["embed ONE string<br/><i>tiny, milliseconds</i>"]
         EQ --> CMP["compare against all<br/>stored vectors"]
@@ -85,11 +85,11 @@ calculation. Similarity collapses into arithmetic.
 
 Measured with the hashed embedder, four strings:
 
-| pair | cosine |
-|---|---|
+| pair                                                                                       | cosine           |
+| ------------------------------------------------------------------------------------------ | ---------------- |
 | *"Tier 1 … maximum balance of N300,000"* vs *"Tier 2 … maximum balance of N500,000"* | **0.8000** |
-| *"Tier 1 …"* vs *"how much can I keep in a basic account"* | 0.1054 |
-| *"Tier 1 …"* vs *"bananas grow in warm climates"* | 0.0000 |
+| *"Tier 1 …"* vs *"how much can I keep in a basic account"*                            | 0.1054           |
+| *"Tier 1 …"* vs *"bananas grow in warm climates"*                                     | 0.0000           |
 
 Read the first row again. **Two rules with different tiers and different
 figures score 0.80 similar.** Here's exactly why:

@@ -14,7 +14,7 @@ flowchart TB
     PDF["8 CBN PDFs"]
     LOAD["PyPDFLoader<br/><i>one Document PER PAGE</i>"]
     META["attach metadata<br/><b>source</b> = file name<br/><b>page</b> = 1-indexed"]
-    SPLIT["RecursiveCharacterTextSplitter<br/>chunk_size 900 &middot; overlap 300"]
+    SPLIT["RecursiveCharacterTextSplitter<br/>chunk_size 900 · overlap 300"]
     OUT["984 chunks<br/><i>each keeps source + page</i>"]
     CITE["[CBN_CDD_2023.pdf, page 27]"]
 
@@ -115,12 +115,12 @@ somewhere.
 
 Worth being blunt about, because it is an easy way to fool yourself.
 
-| | rag-bench `chunk_doc` | cbn-assistant |
-|---|---|---|
-| algorithm | blind fixed window, snapped forward to the next space | separator cascade, structure-aware |
-| respects paragraphs | no | yes |
-| crosses page breaks | yes — it never sees pages | **no** |
-| boundaries land on | whitespace | paragraph &rarr; line &rarr; sentence &rarr; word |
+|                     | rag-bench `chunk_doc`                               | cbn-assistant                                     |
+| ------------------- | ----------------------------------------------------- | ------------------------------------------------- |
+| algorithm           | blind fixed window, snapped forward to the next space | separator cascade, structure-aware                |
+| respects paragraphs | no                                                    | yes                                               |
+| crosses page breaks | yes — it never sees pages                            | **no**                                      |
+| boundaries land on  | whitespace                                            | paragraph &rarr; line &rarr; sentence &rarr; word |
 
 So the `overlap-300 beats overlap-0 by +3.1 pts` result from rag-bench was
 measured on a **different chunker, over a different corpus**. It is a reasonable
