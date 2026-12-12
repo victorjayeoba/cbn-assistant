@@ -44,8 +44,11 @@ python ask.py                    # interactive
 
 ## Two decisions, both taken from measurements
 
-**Hybrid retrieval for ranking.** Neither BM25 nor vector search won on both
-keyword and paraphrase queries in the rag-bench ablation, so the app uses both.
+**Hybrid retrieval for ranking.** In the rag-bench ablation (40 labelled queries,
+local MiniLM embedder), hybrid lifted answer@3 on paraphrased questions from 0.556
+with BM25 alone to 0.889. Dense alone scored 1.000 there, but that corpus is 10
+short documents. BM25 stays in for exact regulatory terms such as tier names and
+naira amounts; that part is not yet measured on CBN-labelled queries.
 
 **The refusal signal does NOT come from the ensemble.** `EnsembleRetriever`
 fuses by reciprocal rank, which throws away score magnitude. rag-bench measured
